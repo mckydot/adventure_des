@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한빛모아 || 어벤디</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/main.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    <!-- ✅ 상단 내브바 -->
+    <header class="navbar">
+        <div class="navbar-left">
+            <h1 class="app-name">한빛모아</h1>
+        </div>
+
+        <div class="navbar-right">
+            <button class="icon-btn" id="mypage-btn" aria-label="마이페이지">
+                <i data-lucide="user"></i>
+            </button>
+            <button class="icon-btn" id="settings-btn" aria-label="설정">
+                <i data-lucide="settings"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ✅ 검색창 -->
+    <section class="search-section">
+        <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" id="searchInput" placeholder="검색어를 입력하세요" />
+        </div>
+    </section>
+
+    <!-- ✅ 카테고리 선택 섹션 -->
+    <section class="category-section">
+        <div class="category-scroll">
+            <button class="category-btn active">전체</button>
+            <button class="category-btn">청년</button>
+            <button class="category-btn">지원</button>
+            <button class="category-btn">일자리</button>
+            <button class="category-btn">취업 지원</button>
+        </div>
+    </section>
+
+
+    <main class="content">
+        <section class="job-list">
+            <!-- 카드 1 -->
+            <article id="detail1" class="job-card">
+                <!-- ⭐ 즐겨찾기 아이콘 추가 -->
+                <button class="bookmark-btn" aria-label="즐겨찾기">
+                    <i data-lucide="bookmark"></i>
+                </button>
+
+                <h3 class="job-title">청년, 슬기로운 도서관 생활</h3>
+                <div class="job-tags">
+                    <span class="tag">청년</span>
+                    <span class="tag">취업</span>
+                    <span class="tag">복지</span>
+                    <span class="tag">취업지원</span>
+                </div>
+                <div class="job-info">
+                    <p><i data-lucide="map-pin"></i> 만 19세~만 39세</p>
+                    <p><i data-lucide="clock"></i>2025.01.01~2025.12.31</p>
+                </div>
+                <p class="job-pay">청년, 슬기로운 도서관 생활</p>
+                <p class="job-date">1시간 전</p>
+            </article>
+
+
+            <!-- 카드 1 -->
+            <article id="detail2" class="job-card">
+                <!-- ⭐ 즐겨찾기 아이콘 추가 -->
+                <button class="bookmark-btn" aria-label="즐겨찾기">
+                    <i data-lucide="bookmark"></i>
+                </button>
+
+                <h3 class="job-title">거제시 청년 스펙-UP 지원사업(자격증 응시료 지원)</h3>
+                <div class="job-tags">
+                    <span class="tag">일자리</span>
+                    <span class="tag">응시료</span>
+                    <span class="tag">지원</span>
+                    <span class="tag">청년</span>
+                </div>
+                <div class="job-info">
+                    <p><i data-lucide="map-pin"></i> 만 19세~만 39세, 경상남도 거제시</p>
+                    <p><i data-lucide="clock"></i> 2025년 1월 1일 ~ 2025년 12월 10일</p>
+                </div>
+                <p class="job-pay">지원 규모(명) 200명</p>
+                <p class="job-date">1시간 전</p>
+            </article>
+
+            <!-- 카드 1 -->
+            <article id="detail3" class="job-card">
+                <!-- ⭐ 즐겨찾기 아이콘 추가 -->
+                <button class="bookmark-btn" aria-label="즐겨찾기">
+                    <i data-lucide="bookmark"></i>
+                </button>
+
+                <h3 class="job-title">[부산 금정구] 글로컬 가게 창업 프로젝트 참여자 모집</h3>
+                <div class="job-tags">
+                    <span class="tag">부산</span>
+                    <span class="tag">창업</span>
+                    <span class="tag">요식업</span>
+                    <span class="tag">취업지원</span>
+                </div>
+                <div class="job-info">
+                    <p><i data-lucide="map-pin"></i> 부산시 거주, 식음료가 주가되는 오프라인 판매 창업자</p>
+                    <p><i data-lucide="clock"></i> 2025.7.24 ~ 8.26</p>
+                </div>
+                <p class="job-pay">글로컬 가게 창업 프로젝트</p>
+                <p class="job-date">1시간 전</p>
+            </article>
+
+        </section>
+    </main>
+
+
+    <!-- ✅ 하단 내브바 -->
+    <nav class="bottom-nav">
+        
+        <button class="bottom-btn" id="mypage-btn2" aria-label="마이페이지">
+            <i data-lucide="user"></i>
+            <span>마이</span>
+        </button>
+        <button class="bottom-btn home-btn" id="home-btn" aria-label="홈">
+            <div class="home-icon">
+                <i data-lucide="home"></i>
+            </div>
+        </button>
+
+        
+
+        <button class="bottom-btn" id="settings-btn2" aria-label="설정">
+            <i data-lucide="settings"></i>
+            <span>설정</span>
+        </button>
+    </nav>
+
+
+    <script src="./js/main.js">
+    </script>
+</body>
+
+</html>

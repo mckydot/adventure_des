@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>설정</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body {
+      font-family: "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    /* ===== 상단 헤더 ===== */
+    header.navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      text-align: center;
+      padding: 14px 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #3b82f6;
+      z-index: 1000;
+    }
+
+    .back-btn {
+      position: absolute;
+      left: 16px;
+      top: 12px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #3b82f6;
+    }
+
+    .back-btn i {
+      width: 22px;
+      height: 22px;
+    }
+
+    main {
+      margin-top: 70px;
+      padding-bottom: 100px;
+    }
+
+    /* ===== 리스트 ===== */
+    .setting-section {
+      background-color: #fff;
+      margin-top: 10px;
+      border-top: 1px solid #e0e0e0;
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .setting-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      font-size: 15px;
+      color: #333;
+      border-bottom: 1px solid #f1f1f1;
+      cursor: pointer;
+    }
+
+    .setting-item:last-child {
+      border-bottom: none;
+    }
+
+    .setting-item i {
+      width: 18px;
+      height: 18px;
+      color: #c0c0c0;
+    }
+
+    /* ===== 토글 버튼 ===== */
+    .toggle-switch {
+      position: relative;
+      width: 44px;
+      height: 24px;
+    }
+
+    .toggle-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-color: #ccc;
+      border-radius: 24px;
+      transition: 0.3s;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      top: 3px;
+      background-color: white;
+      border-radius: 50%;
+      transition: 0.3s;
+    }
+
+    input:checked + .slider {
+      background-color: #3b82f6;
+    }
+
+    input:checked + .slider::before {
+      transform: translateX(20px);
+    }
+
+    /* ===== 버전 정보 ===== */
+    .version-info {
+      text-align: right;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: #888;
+    }
+
+    /* ===== 하단 내브바 ===== */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      background-color: #fff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .bottom-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      color: #666;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .bottom-btn i {
+      width: 22px;
+      height: 22px;
+      margin-bottom: 4px;
+    }
+
+    .bottom-btn.active {
+      color: #3b82f6;
+    }
+
+    /* 하단 여백 확보 */
+    main {
+      margin-bottom: 90px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 내브바 -->
+  <header class="navbar">
+    <button class="back-btn" id="backBtn" aria-label="뒤로가기">
+      <i data-lucide="arrow-left"></i>
+    </button>
+    설정
+  </header>
+
+  <!-- 메인 내용 -->
+  <main>
+    <div class="setting-section">
+      <div class="setting-item" onclick="location.href='profile.html'">
+        프로필 수정 <i data-lucide="chevron-right"></i>
+      </div>
+      <div class="setting-item" onclick="alert('로그아웃 되었습니다.')">
+        로그아웃 <i data-lucide="chevron-right"></i>
+      </div>
+      <div class="setting-item" onclick="alert('회원 탈퇴 페이지로 이동합니다.')">
+        회원 탈퇴 <i data-lucide="chevron-right"></i>
+      </div>
+    </div>
+
+    <div class="setting-section">
+      <div class="setting-item">
+        푸시 알림 받기
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-item">
+        맞춤 공고 알림
+        <label class="toggle-switch">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting-section">
+      <div class="setting-item" onclick="location.href='notice.html'">
+        공지사항 <i data-lucide="chevron-right"></i>
+      </div>
+      <div class="setting-item" onclick="location.href='terms.html'">
+        서비스 이용약관 <i data-lucide="chevron-right"></i>
+      </div>
+    </div>
+
+    <div class="version-info">버전 정보 v1.0.0</div>
+  </main>
+
+  <!-- 하단 내브바 -->
+  <nav class="bottom-nav">
+    <button class="bottom-btn" onclick="location.href='mypage.html'">
+      <i data-lucide="user"></i>
+      <span>마이</span>
+    </button>
+
+    <button class="bottom-btn" onclick="location.href='main.html'">
+      <i data-lucide="home"></i>
+      <span>홈</span>
+    </button>
+
+    <button class="bottom-btn active" onclick="location.href='setting.html'">
+      <i data-lucide="settings"></i>
+      <span>설정</span>
+    </button>
+  </nav>
+
+  <script>
+    lucide.createIcons();
+
+    // 뒤로가기 버튼
+    document.getElementById("backBtn").addEventListener("click", () => {
+      location.href = "main.html";
+    });
+  </script>
+</body>
+</html>
